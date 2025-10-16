@@ -1,0 +1,17 @@
+use veterinaria_db
+db.createUser(
+  {
+    user: "mongoadmin",
+    pwd: "123456",
+    roles: [
+      { role: "readWrite", db: "veterinaria_db" } // MODIFICADO: 'crud' a 'veterinaria_db'
+    ]
+  }
+);
+db.mascotas.insert({ // MODIFICADO: colección 'personas' a 'mascotas'
+    "nombreMascota" : "Bobby",
+    "edad" : 5,
+    "especie" : "Canino",
+    "raza" : "Labrador",
+    "nombreDueno" : "Adriana Perez" 
+});
